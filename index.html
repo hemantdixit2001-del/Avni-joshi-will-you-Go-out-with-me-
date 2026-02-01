@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Just One Question ❤️</title>
+  <style>
+    :root {
+      --bg: #ffe6f0;
+      --card-bg: #fff6fb;
+      --accent: #ff2d95;
+      --muted: #6b6b6b;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg) 0%, #fff 100%);
+      color: #222;
+    }
+
+    .wrap {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 16px;
+      box-sizing: border-box;
+      position: relative; /* container for absolute-button positioning */
+      overflow: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      padding: 48px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 28px;
+      line-height: 1.2;
+      color: #2a2a2a;
+    }
+
+    p.lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .controls {
+      position: relative;
+      height: 120px; /* area where the "No" button can run */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    #yesBtn {
+      background: linear-gradient(90deg,#ff8cc5,#ff5aa8);
+      color: white;
+      box-shadow: 0 6px 18px rgba(255,45,149,0.16);
+    }
+
+    #noBtn {
+      position: absolute; /* positioned within .controls */
+      background: #f3f3f3;
+      color: #333;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      transition: left 260ms cubic-bezier(.22,.9,.3,1), top 260ms cubic-bezier(.22,.9,.3,1);
+      touch-action: manipulation;
+    }
+
+    /* Small-screen fallback: stop chasing & stack buttons */
+    @media (max-width: 420px) {
+      .controls { height: auto; flex-direction: column; gap: 12px; padding: 20px 0; }
+      #noBtn { position: static; transform: none; transition: none; }
+    }
+
+    /* focus styles for accessibility */
+    button:focus {
+      outline: 3px solid rgba(255,45,149,0.18);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="Romantic question card">
+      <h1>Avni joshi will you go out with me? 🌸🫴</h1>
+      <p class="lead">Just one question — pick an answer</p>
+
+      <div class="controls" id="controls">
+        <button id="yesBtn" type="button" aria-label="Yes, I will" onclick="yesAction()">Yes 💖</button>
+        <button id="noBtn" type="button" aria-label="No, I won't" tabindex="0">No 🙄</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      const controls = document.getElementById('controls');
+
+      let attempts = 0;
+      const MAX_ATTEMPTS = 10; // give up after this many moves
+      const MIN_DISTANCE = 80;  // minimum pixels away from previous position
+      const MOBILE_WIDTH_BREAKPOINT = 420;
+
+      function yesAction() {
+        alert('Yayyyy! 😍 See you soon! ❤️');
+      }
+
+      // Position "No" initially near the right of the controls area
+      function placeInitial() {
+        // ensure computed layout is available
+        requestAnimationFrame(() => {
+          const cRect = controls.getBoundingClientRect();
+          const bRect = noBtn.getBoundingClientRect();
+
+          // place it roughly at center-right of controls
+          const left = Math.min(Math.max(cRect.width - bRect.width - 24, 8), cRect.width - bRect.width);
+          const top = Math.max((cRect.height - bRect.height) / 2, 4);
+
+          // convert to coordinates relative to controls
+          noBtn.style.left = left*
+
